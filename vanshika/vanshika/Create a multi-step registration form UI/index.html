@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4 Step Registration Form</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:linear-gradient(135deg,#ffd6e7,#ffe9f3,#fff5fa);
+}
+
+.container{
+    width:100%;
+    max-width:850px;
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 15px 35px rgba(255,105,180,.15);
+}
+
+h1{
+    text-align:center;
+    color:#ff4f8b;
+    margin-bottom:30px;
+}
+
+/* Progress */
+.progress{
+    display:flex;
+    justify-content:space-between;
+    position:relative;
+    margin-bottom:40px;
+}
+
+.progress::before{
+    content:"";
+    position:absolute;
+    top:20px;
+    left:0;
+    width:100%;
+    height:4px;
+    background:#ddd;
+    z-index:1;
+}
+
+.progress-line{
+    position:absolute;
+    top:20px;
+    left:0;
+    width:0%;
+    height:4px;
+    background:#ff4f8b;
+    z-index:2;
+    transition:.4s;
+}
+
+.step{
+    position:relative;
+    z-index:3;
+    text-align:center;
+}
+
+.step-circle{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#ddd;
+    color:#555;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    margin:auto;
+    transition:.4s;
+}
+
+.step.active .step-circle{
+    background:#ff4f8b;
+    color:white;
+}
+
+.step p{
+    margin-top:8px;
+    font-size:13px;
+}
+
+/* Form */
+.form-step{
+    display:none;
+}
+
+.form-step.active{
+    display:block;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.input-box{
+    display:flex;
+    flex-direction:column;
+}
+
+.input-box label{
+    margin-bottom:6px;
+    color:#444;
+}
+
+.input-box input,
+.input-box select{
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    outline:none;
+}
+
+.input-box input:focus,
+.input-box select:focus{
+    border-color:#ff4f8b;
+}
+
+.gender{
+    margin-top:15px;
+}
+
+.gender label{
+    margin-right:20px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:space-between;
+    margin-top:30px;
+}
+
+button{
+    border:none;
+    padding:14px 30px;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.prev-btn{
+    background:#ddd;
+}
+
+.next-btn,
+.submit-btn{
+    background:linear-gradient(135deg,#ff4f8b,#ff8eb5);
+    color:white;
+}
+
+.success{
+    text-align:center;
+    display:none;
+}
+
+.success i{
+    font-size:80px;
+    color:#28a745;
+    margin-bottom:20px;
+}
+
+.success h2{
+    color:#28a745;
+}
+
+@media(max-width:768px){
+
+    .container{
+        padding:25px;
+    }
+
+    .buttons{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    button{
+        width:100%;
+    }
+
+    .progress{
+        overflow-x:auto;
+        gap:20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Create Account ✨</h1>
+
+<div class="progress">
+    <div class="progress-line" id="progressLine"></div>
+
+    <div class="step active">
+        <div class="step-circle">1</div>
+        <p>Personal</p>
+    </div>
+
+    <div class="step">
+        <div class="step-circle">2</div>
+        <p>Address</p>
+    </div>
+
+    <div class="step">
+        <div class="step-circle">3</div>
+        <p>Education</p>
+    </div>
+
+    <div class="step">
+        <div class="step-circle">4</div>
+        <p>Account</p>
+    </div>
+</div>
+
+<form id="multiForm">
+
+    <!-- Step 1 -->
+    <div class="form-step active">
+        <div class="form-grid">
+
+            <div class="input-box">
+                <label>First Name</label>
+                <input type="text" required>
+            </div>
+
+            <div class="input-box">
+                <label>Last Name</label>
+                <input type="text" required>
+            </div>
+
+            <div class="input-box">
+                <label>Email</label>
+                <input type="email" required>
+            </div>
+
+            <div class="input-box">
+                <label>Phone</label>
+                <input type="tel" required>
+            </div>
+
+        </div>
+
+        <div class="gender">
+            <label><input type="radio" name="gender"> Male</label>
+            <label><input type="radio" name="gender"> Female</label>
+            <label><input type="radio" name="gender"> Other</label>
+        </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="form-step">
+        <div class="form-grid">
+
+            <div class="input-box">
+                <label>Country</label>
+                <input type="text">
+            </div>
+
+            <div class="input-box">
+                <label>State</label>
+                <input type="text">
+            </div>
+
+            <div class="input-box">
+                <label>City</label>
+                <input type="text">
+            </div>
+
+            <div class="input-box">
+                <label>Pincode</label>
+                <input type="text">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="form-step">
+        <div class="form-grid">
+
+            <div class="input-box">
+                <label>Qualification</label>
+                <input type="text">
+            </div>
+
+            <div class="input-box">
+                <label>College</label>
+                <input type="text">
+            </div>
+
+            <div class="input-box">
+                <label>Branch</label>
+                <input type="text">
+            </div>
+
+            <div class="input-box">
+                <label>Year</label>
+                <select>
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+                    <option>3rd Year</option>
+                    <option>4th Year</option>
+                </select>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="form-step">
+        <div class="form-grid">
+
+            <div class="input-box">
+                <label>Username</label>
+                <input type="text">
+            </div>
+
+            <div class="input-box">
+                <label>Password</label>
+                <input type="password">
+            </div>
+
+            <div class="input-box">
+                <label>Confirm Password</label>
+                <input type="password">
+            </div>
+
+        </div>
+    </div>
+
+    <div class="buttons">
+        <button type="button" class="prev-btn" id="prevBtn">Previous</button>
+        <button type="button" class="next-btn" id="nextBtn">Next</button>
+        <button type="submit" class="submit-btn" id="submitBtn" style="display:none;">
+            Submit
+        </button>
+    </div>
+
+</form>
+
+<div class="success" id="successMessage">
+    <i class="fas fa-check-circle"></i>
+    <h2>Registration Successful!</h2>
+    <p>Your account has been created successfully.</p>
+</div>
+
+</div>
+
+<script>
+
+const steps = document.querySelectorAll(".form-step");
+const indicators = document.querySelectorAll(".step");
+const progressLine = document.getElementById("progressLine");
+
+const nextBtn = document.getElementById("nextBtn");
+const prevBtn = document.getElementById("prevBtn");
+const submitBtn = document.getElementById("submitBtn");
+
+let currentStep = 0;
+
+function updateForm(){
+
+    steps.forEach(step => step.classList.remove("active"));
+    indicators.forEach(step => step.classList.remove("active"));
+
+    steps[currentStep].classList.add("active");
+
+    for(let i=0;i<=currentStep;i++){
+        indicators[i].classList.add("active");
+    }
+
+    progressLine.style.width =
+    (currentStep/(steps.length-1))*100 + "%";
+
+    prevBtn.style.display =
+    currentStep===0 ? "none" : "block";
+
+    if(currentStep===steps.length-1){
+        nextBtn.style.display="none";
+        submitBtn.style.display="block";
+    }else{
+        nextBtn.style.display="block";
+        submitBtn.style.display="none";
+    }
+}
+
+nextBtn.addEventListener("click",()=>{
+    if(currentStep<steps.length-1){
+        currentStep++;
+        updateForm();
+    }
+});
+
+prevBtn.addEventListener("click",()=>{
+    if(currentStep>0){
+        currentStep--;
+        updateForm();
+    }
+});
+
+document.getElementById("multiForm")
+.addEventListener("submit",(e)=>{
+    e.preventDefault();
+
+    document.getElementById("multiForm").style.display="none";
+    document.querySelector(".progress").style.display="none";
+    document.getElementById("successMessage").style.display="block";
+});
+
+updateForm();
+
+</script>
+
+</body>
+</html>

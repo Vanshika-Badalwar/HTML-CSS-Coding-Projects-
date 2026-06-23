@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lumina Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --sidebar-w: 260px;
+      --sidebar-collapsed: 68px;
+      --bg:        #0D0D11;
+      --bg2:       #13131A;
+      --bg3:       #1A1A24;
+      --border:    rgba(255,255,255,0.07);
+      --text:      #F0EEF8;
+      --muted:     #7A7890;
+      --accent:    #8B5CF6;
+      --accent2:   #C084FC;
+      --accent3:   #06B6D4;
+      --green:     #34D399;
+      --red:       #F87171;
+      --amber:     #FBBF24;
+      --glow:      rgba(139,92,246,0.25);
+      --radius:    12px;
+      --radius-lg: 18px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Instrument Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* ── SIDEBAR ── */
+    aside {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: width 0.3s cubic-bezier(.4,0,.2,1);
+      position: relative;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    aside.collapsed { width: var(--sidebar-collapsed); }
+
+    /* Logo */
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 18px 16px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 20px var(--glow);
+    }
+
+    .logo-icon svg { width: 18px; height: 18px; }
+
+    .logo-text {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      white-space: nowrap;
+      opacity: 1;
+      transition: opacity 0.2s;
+    }
+
+    aside.collapsed .logo-text { opacity: 0; pointer-events: none; }
+
+    /* Toggle button */
+    .sidebar-toggle {
+      position: absolute;
+      top: 22px;
+      right: -12px;
+      width: 24px; height: 24px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      transition: color 0.15s, background 0.15s;
+      z-index: 10;
+    }
+    .sidebar-toggle:hover { color: var(--text); background: var(--bg); }
+    .sidebar-toggle svg { width: 12px; height: 12px; transition: transform 0.3s; }
+    aside.collapsed .sidebar-toggle svg { transform: rotate(180deg); }
+
+    /* Search */
+    .sidebar-search {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      cursor: text;
+      transition: border-color 0.15s;
+      overflow: hidden;
+    }
+    .search-box:focus-within { border-color: var(--accent); }
+    .search-box svg { width: 14px; height: 14px; color: var(--muted); flex-shrink: 0; }
+
+    .search-box input {
+      background: none;
+      border: none;
+      outline: none;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      width: 100%;
+      white-space: nowrap;
+      opacity: 1;
+      transition: opacity 0.2s;
+    }
+    .search-box input::placeholder { color: var(--muted); }
+    aside.collapsed .search-box input { opacity: 0; width: 0; }
+
+    /* Nav sections */
+    .sidebar-nav {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 10px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .sidebar-nav::-webkit-scrollbar { width: 4px; }
+    .sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .nav-section-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 14px 8px 6px;
+      white-space: nowrap;
+      opacity: 1;
+      transition: opacity 0.2s;
+    }
+    aside.collapsed .nav-section-label { opacity: 0; }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 400;
+      white-space: nowrap;
+      position: relative;
+      transition: color 0.15s, background 0.15s;
+      user-select: none;
+    }
+
+    .nav-item:hover { background: var(--bg3); color: var(--text); }
+
+    .nav-item.active {
+      background: rgba(139,92,246,0.12);
+      color: var(--accent2);
+    }
+
+    .nav-item.active .nav-icon { color: var(--accent); }
+
+    .nav-icon {
+      width: 34px; height: 34px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+
+    .nav-item:hover .nav-icon { background: rgba(255,255,255,0.05); }
+    .nav-item.active .nav-icon { background: rgba(139,92,246,0.15); }
+
+    .nav-icon svg { width: 16px; height: 16px; }
+
+    .nav-label {
+      flex: 1;
+      opacity: 1;
+      transition: opacity 0.2s;
+    }
+    aside.collapsed .nav-label { opacity: 0; width: 0; }
+
+    .nav-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 99px;
+      flex-shrink: 0;
+      opacity: 1;
+      transition: opacity 0.2s;
+    }
+    .nav-badge.green { background: var(--green); color: #052E16; }
+    .nav-badge.red   { background: var(--red); color: #450a0a; }
+    aside.collapsed .nav-badge { opacity: 0; }
+
+    /* Active indicator */
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 50%;
+      transform: translateY(-50%);
+      width: 3px; height: 60%;
+      background: var(--accent);
+      border-radius: 0 3px 3px 0;
+    }
+
+    /* Tooltip on collapsed */
+    .nav-item[data-tip] { position: relative; }
+    aside.collapsed .nav-item[data-tip]:hover::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: calc(var(--sidebar-collapsed) - 6px);
+      top: 50%; transform: translateY(-50%);
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 200;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
+    /* User profile */
+    .sidebar-user {
+      padding: 12px 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      border-radius: 0;
+      transition: background 0.15s;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .sidebar-user:hover { background: var(--bg3); }
+
+    .user-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #8B5CF6, #06B6D4);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .user-info { min-width: 0; opacity: 1; transition: opacity 0.2s; }
+    aside.collapsed .user-info { opacity: 0; width: 0; }
+
+    .user-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .user-role { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+    /* ── MAIN CONTENT ── */
+    main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: auto;
+      background: var(--bg);
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+      background: var(--bg);
+    }
+
+    .topbar-left h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .topbar-left p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 36px; height: 36px;
+      border-radius: 9px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--muted);
+      transition: color 0.15s, background 0.15s;
+      position: relative;
+    }
+    .icon-btn:hover { color: var(--text); background: var(--bg3); }
+    .icon-btn svg { width: 16px; height: 16px; }
+
+    .notif-dot {
+      position: absolute;
+      top: 7px; right: 7px;
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 1.5px solid var(--bg);
+    }
+
+    .btn-action {
+      display: flex; align-items: center; gap: 7px;
+      padding: 8px 16px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn-action:hover { opacity: 0.85; }
+    .btn-action svg { width: 14px; height: 14px; }
+
+    /* Content area */
+    .content {
+      padding: 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Stat cards */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card:hover { border-color: rgba(255,255,255,0.14); transform: translateY(-2px); }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+    }
+
+    .stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .stat-icon svg { width: 18px; height: 18px; }
+
+    .stat-change {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .stat-change svg { width: 10px; height: 10px; }
+    .stat-change.up { background: rgba(52,211,153,0.12); color: var(--green); }
+    .stat-change.down { background: rgba(248,113,113,0.12); color: var(--red); }
+
+    .stat-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+
+    .stat-label { font-size: 12px; color: var(--muted); }
+
+    /* Mini sparkline */
+    .sparkline { margin-top: 4px; }
+    .sparkline svg { width: 100%; height: 28px; overflow: visible; }
+
+    /* Main grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Chart card */
+    .chart-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .card-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .tab-row {
+      display: flex;
+      gap: 4px;
+    }
+    .tab {
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: 7px;
+      cursor: pointer;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      font-family: 'Instrument Sans', sans-serif;
+      transition: color 0.15s, background 0.15s;
+    }
+    .tab.active { background: var(--bg3); color: var(--text); }
+    .tab:hover { color: var(--text); }
+
+    .chart-area { position: relative; }
+    .chart-area svg { width: 100%; height: 180px; }
+
+    /* Activity card */
+    .activity-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .activity-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .activity-dot-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .activity-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .activity-line {
+      width: 1px;
+      flex: 1;
+      min-height: 20px;
+      background: var(--border);
+      margin-top: 4px;
+    }
+
+    .activity-item:last-child .activity-line { display: none; }
+
+    .activity-body { flex: 1; min-width: 0; }
+    .activity-title { font-size: 13px; font-weight: 500; line-height: 1.4; }
+    .activity-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Bottom row */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 700px) { .bottom-grid { grid-template-columns: 1fr; } }
+
+    /* Progress list */
+    .progress-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .progress-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .progress-item { display: flex; flex-direction: column; gap: 6px; }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .progress-pct { color: var(--muted); font-size: 12px; }
+
+    .progress-track {
+      height: 5px;
+      background: var(--bg3);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 1s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* Team card */
+    .team-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .team-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .team-member {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      transition: background 0.15s;
+      cursor: default;
+    }
+    .team-member:hover { background: var(--bg3); }
+
+    .member-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .member-info { flex: 1; min-width: 0; }
+    .member-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .member-role { font-size: 11px; color: var(--muted); }
+
+    .status-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-dot.online { background: var(--green); box-shadow: 0 0 6px var(--green); }
+    .status-dot.away   { background: var(--amber); }
+    .status-dot.busy   { background: var(--red); }
+
+    /* Mobile sidebar overlay */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 40;
+      backdrop-filter: blur(2px);
+    }
+    .overlay.show { display: block; }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      margin-right: 8px;
+    }
+    .mobile-menu-btn svg { width: 20px; height: 20px; }
+
+    @media (max-width: 768px) {
+      aside {
+        position: fixed;
+        top: 0; left: 0;
+        height: 100vh;
+        transform: translateX(-100%);
+        transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+      }
+      aside.mobile-open {
+        transform: translateX(0);
+        width: var(--sidebar-w) !important;
+      }
+      .mobile-menu-btn { display: flex; }
+      .sidebar-toggle { display: none; }
+      .logo-text { opacity: 1 !important; }
+      .nav-label { opacity: 1 !important; width: auto !important; }
+      .nav-badge { opacity: 1 !important; }
+      .user-info { opacity: 1 !important; width: auto !important; }
+      aside.collapsed .search-box input { opacity: 1; width: 100%; }
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .stat-card { animation: fadeUp 0.4s ease both; }
+    .stat-card:nth-child(1) { animation-delay: 0.05s; }
+    .stat-card:nth-child(2) { animation-delay: 0.10s; }
+    .stat-card:nth-child(3) { animation-delay: 0.15s; }
+    .stat-card:nth-child(4) { animation-delay: 0.20s; }
+    .chart-card, .activity-card, .progress-card, .team-card {
+      animation: fadeUp 0.4s ease both;
+      animation-delay: 0.25s;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Mobile overlay -->
+<div class="overlay" id="overlay" onclick="closeMobile()"></div>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <button class="sidebar-toggle" id="toggleBtn" onclick="toggleSidebar()" title="Toggle sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+  </button>
+
+  <!-- Logo -->
+  <div class="sidebar-logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      </svg>
+    </div>
+    <span class="logo-text">Lumina</span>
+  </div>
+
+  <!-- Search -->
+  <div class="sidebar-search">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" placeholder="Search…" />
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="sidebar-nav">
+    <span class="nav-section-label">Main</span>
+
+    <a class="nav-item active" href="#" data-tip="Dashboard">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+        </svg>
+      </span>
+      <span class="nav-label">Dashboard</span>
+    </a>
+
+    <a class="nav-item" href="#" data-tip="Analytics">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+      </span>
+      <span class="nav-label">Analytics</span>
+      <span class="nav-badge green">Live</span>
+    </a>
+
+    <a class="nav-item" href="#" data-tip="Projects">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+        </svg>
+      </span>
+      <span class="nav-label">Projects</span>
+      <span class="nav-badge">4</span>
+    </a>
+
+    <a class="nav-item" href="#" data-tip="Tasks">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 11 12 14 22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+      </span>
+      <span class="nav-label">Tasks</span>
+      <span class="nav-badge red">12</span>
+    </a>
+
+    <a class="nav-item" href="#" data-tip="Calendar">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+      </span>
+      <span class="nav-label">Calendar</span>
+    </a>
+
+    <span class="nav-section-label">Workspace</span>
+
+    <a class="nav-item" href="#" data-tip="Team">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </span>
+      <span class="nav-label">Team</span>
+    </a>
+
+    <a class="nav-item" href="#" data-tip="Messages">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </span>
+      <span class="nav-label">Messages</span>
+      <span class="nav-badge">3</span>
+    </a>
+
+    <a class="nav-item" href="#" data-tip="Documents">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+      </span>
+      <span class="nav-label">Documents</span>
+    </a>
+
+    <span class="nav-section-label">System</span>
+
+    <a class="nav-item" href="#" data-tip="Settings">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </span>
+      <span class="nav-label">Settings</span>
+    </a>
+
+    <a class="nav-item" href="#" data-tip="Help">
+      <span class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </span>
+      <span class="nav-label">Help & Docs</span>
+    </a>
+  </nav>
+
+  <!-- User profile -->
+  <div class="sidebar-user">
+    <div class="user-avatar">AL</div>
+    <div class="user-info">
+      <div class="user-name">Alex Lambert</div>
+      <div class="user-role">Product Designer</div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-left" style="display:flex;align-items:center;gap:10px;">
+      <button class="mobile-menu-btn" onclick="openMobile()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <div>
+        <h1>Overview</h1>
+        <p>Welcome back, Alex 👋</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="icon-btn" title="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </div>
+      <div class="icon-btn" title="Notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="notif-dot"></span>
+      </div>
+      <button class="btn-action">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        New project
+      </button>
+    </div>
+  </div>
+
+  <!-- Dashboard Content -->
+  <div class="content">
+
+    <!-- Stat cards -->
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon" style="background:rgba(139,92,246,0.12);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#8B5CF6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+          </div>
+          <span class="stat-change up">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+            12.4%
+          </span>
+        </div>
+        <div>
+          <div class="stat-value">$84,200</div>
+          <div class="stat-label">Total Revenue</div>
+        </div>
+        <div class="sparkline">
+          <svg viewBox="0 0 120 28" preserveAspectRatio="none">
+            <polyline points="0,22 20,18 40,20 60,12 80,14 100,8 120,4"
+              fill="none" stroke="#8B5CF6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="0,22 20,18 40,20 60,12 80,14 100,8 120,4 120,28 0,28"
+              fill="rgba(139,92,246,0.08)" stroke="none"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon" style="background:rgba(6,182,212,0.12);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <span class="stat-change up">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+            8.1%
+          </span>
+        </div>
+        <div>
+          <div class="stat-value">2,841</div>
+          <div class="stat-label">Active Users</div>
+        </div>
+        <div class="sparkline">
+          <svg viewBox="0 0 120 28" preserveAspectRatio="none">
+            <polyline points="0,20 20,22 40,16 60,18 80,10 100,12 120,6"
+              fill="none" stroke="#06B6D4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="0,20 20,22 40,16 60,18 80,10 100,12 120,6 120,28 0,28"
+              fill="rgba(6,182,212,0.08)" stroke="none"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon" style="background:rgba(52,211,153,0.12);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <span class="stat-change up">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+            5.7%
+          </span>
+        </div>
+        <div>
+          <div class="stat-value">97.4%</div>
+          <div class="stat-label">Uptime SLA</div>
+        </div>
+        <div class="sparkline">
+          <svg viewBox="0 0 120 28" preserveAspectRatio="none">
+            <polyline points="0,8 20,6 40,10 60,8 80,4 100,6 120,4"
+              fill="none" stroke="#34D399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="0,8 20,6 40,10 60,8 80,4 100,6 120,4 120,28 0,28"
+              fill="rgba(52,211,153,0.08)" stroke="none"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon" style="background:rgba(251,191,36,0.12);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>
+            </svg>
+          </div>
+          <span class="stat-change down">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            2.3%
+          </span>
+        </div>
+        <div>
+          <div class="stat-value">143</div>
+          <div class="stat-label">Conversions</div>
+        </div>
+        <div class="sparkline">
+          <svg viewBox="0 0 120 28" preserveAspectRatio="none">
+            <polyline points="0,6 20,8 40,10 60,14 80,12 100,18 120,16"
+              fill="none" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="0,6 20,8 40,10 60,14 80,12 100,18 120,16 120,28 0,28"
+              fill="rgba(251,191,36,0.08)" stroke="none"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart + Activity -->
+    <div class="main-grid">
+      <div class="chart-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Revenue Overview</div>
+            <div class="card-sub">Last 6 months performance</div>
+          </div>
+          <div class="tab-row">
+            <button class="tab active" onclick="setTab(this)">6M</button>
+            <button class="tab" onclick="setTab(this)">1Y</button>
+            <button class="tab" onclick="setTab(this)">All</button>
+          </div>
+        </div>
+        <div class="chart-area">
+          <svg viewBox="0 0 500 180" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8B5CF6"/>
+                <stop offset="100%" stop-color="#06B6D4"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="0" y1="36" x2="500" y2="36" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <line x1="0" y1="72" x2="500" y2="72" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <line x1="0" y1="108" x2="500" y2="108" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <line x1="0" y1="144" x2="500" y2="144" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <!-- Chart area fill -->
+            <path d="M0,140 C60,130 100,110 150,90 C200,70 240,100 280,75 C320,50 360,80 400,55 C440,30 480,40 500,30 L500,180 L0,180 Z"
+              fill="url(#chartGrad)"/>
+            <!-- Chart line -->
+            <path d="M0,140 C60,130 100,110 150,90 C200,70 240,100 280,75 C320,50 360,80 400,55 C440,30 480,40 500,30"
+              fill="none" stroke="url(#lineGrad)" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Data points -->
+            <circle cx="0"   cy="140" r="4" fill="#8B5CF6"/>
+            <circle cx="100" cy="110" r="4" fill="#8B5CF6"/>
+            <circle cx="200" cy="70"  r="4" fill="#8B5CF6"/>
+            <circle cx="300" cy="65"  r="4" fill="#06B6D4"/>
+            <circle cx="400" cy="55"  r="4" fill="#06B6D4"/>
+            <circle cx="500" cy="30"  r="4" fill="#06B6D4"/>
+            <!-- Labels -->
+            <text x="0"   y="175" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="middle" font-family="'Instrument Sans',sans-serif">Jan</text>
+            <text x="100" y="175" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="middle" font-family="'Instrument Sans',sans-serif">Feb</text>
+            <text x="200" y="175" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="middle" font-family="'Instrument Sans',sans-serif">Mar</text>
+            <text x="300" y="175" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="middle" font-family="'Instrument Sans',sans-serif">Apr</text>
+            <text x="400" y="175" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="middle" font-family="'Instrument Sans',sans-serif">May</text>
+            <text x="490" y="175" fill="rgba(255,255,255,0.35)" font-size="11" text-anchor="middle" font-family="'Instrument Sans',sans-serif">Jun</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="activity-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Recent Activity</div>
+            <div class="card-sub">Last 24 hours</div>
+          </div>
+        </div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="activity-dot-wrap">
+              <div class="activity-dot" style="background:#8B5CF6;box-shadow:0 0 6px #8B5CF6;"></div>
+              <div class="activity-line"></div>
+            </div>
+            <div class="activity-body">
+              <div class="activity-title">New project <strong>Aurora UI</strong> created</div>
+              <div class="activity-meta">2 minutes ago · by Alex</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot-wrap">
+              <div class="activity-dot" style="background:#34D399;"></div>
+              <div class="activity-line"></div>
+            </div>
+            <div class="activity-body">
+              <div class="activity-title">Sprint #8 marked complete</div>
+              <div class="activity-meta">1 hour ago · by Sarah</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot-wrap">
+              <div class="activity-dot" style="background:#06B6D4;"></div>
+              <div class="activity-line"></div>
+            </div>
+            <div class="activity-body">
+              <div class="activity-title">3 new team members joined</div>
+              <div class="activity-meta">3 hours ago</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot-wrap">
+              <div class="activity-dot" style="background:#FBBF24;"></div>
+              <div class="activity-line"></div>
+            </div>
+            <div class="activity-body">
+              <div class="activity-title">Deployment <strong>v2.4.1</strong> succeeded</div>
+              <div class="activity-meta">6 hours ago · Production</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-dot-wrap">
+              <div class="activity-dot" style="background:#F87171;"></div>
+              <div class="activity-line"></div>
+            </div>
+            <div class="activity-body">
+              <div class="activity-title">Alert: API latency spike detected</div>
+              <div class="activity-meta">8 hours ago · Auto-resolved</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom row -->
+    <div class="bottom-grid">
+      <div class="progress-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Project Progress</div>
+            <div class="card-sub">Q2 milestones</div>
+          </div>
+        </div>
+        <div class="progress-list">
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>Design System v3</span>
+              <span class="progress-pct">87%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:87%;background:linear-gradient(90deg,#8B5CF6,#C084FC);"></div>
+            </div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>API Integration</span>
+              <span class="progress-pct">64%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:64%;background:linear-gradient(90deg,#06B6D4,#67E8F9);"></div>
+            </div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>Mobile App Beta</span>
+              <span class="progress-pct">42%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:42%;background:linear-gradient(90deg,#34D399,#6EE7B7);"></div>
+            </div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>User Research</span>
+              <span class="progress-pct">95%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:95%;background:linear-gradient(90deg,#FBBF24,#FDE68A);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Team Online</div>
+            <div class="card-sub">5 of 8 active</div>
+          </div>
+        </div>
+        <div class="team-list">
+          <div class="team-member">
+            <div class="member-avatar" style="background:linear-gradient(135deg,#8B5CF6,#6D28D9);">AL</div>
+            <div class="member-info">
+              <div class="member-name">Alex Lambert</div>
+              <div class="member-role">Product Designer</div>
+            </div>
+            <div class="status-dot online"></div>
+          </div>
+          <div class="team-member">
+            <div class="member-avatar" style="background:linear-gradient(135deg,#06B6D4,#0891B2);">SC</div>
+            <div class="member-info">
+              <div class="member-name">Sarah Chen</div>
+              <div class="member-role">Engineering Lead</div>
+            </div>
+            <div class="status-dot online"></div>
+          </div>
+          <div class="team-member">
+            <div class="member-avatar" style="background:linear-gradient(135deg,#34D399,#059669);">MR</div>
+            <div class="member-info">
+              <div class="member-name">Marco Ricci</div>
+              <div class="member-role">Frontend Dev</div>
+            </div>
+            <div class="status-dot away"></div>
+          </div>
+          <div class="team-member">
+            <div class="member-avatar" style="background:linear-gradient(135deg,#F87171,#DC2626);">JP</div>
+            <div class="member-info">
+              <div class="member-name">Jenna Park</div>
+              <div class="member-role">UX Researcher</div>
+            </div>
+            <div class="status-dot busy"></div>
+          </div>
+          <div class="team-member">
+            <div class="member-avatar" style="background:linear-gradient(135deg,#FBBF24,#D97706);">KO</div>
+            <div class="member-info">
+              <div class="member-name">Kofi Osei</div>
+              <div class="member-role">Data Analyst</div>
+            </div>
+            <div class="status-dot online"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+
+  // Desktop toggle
+  function toggleSidebar() {
+    sidebar.classList.toggle('collapsed');
+  }
+
+  // Mobile open/close
+  function openMobile() {
+    sidebar.classList.add('mobile-open');
+    overlay.classList.add('show');
+  }
+  function closeMobile() {
+    sidebar.classList.remove('mobile-open');
+    overlay.classList.remove('show');
+  }
+
+  // Nav item active state
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+      this.classList.add('active');
+      if (window.innerWidth <= 768) closeMobile();
+    });
+  });
+
+  // Chart tabs
+  function setTab(btn) {
+    btn.closest('.tab-row').querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>

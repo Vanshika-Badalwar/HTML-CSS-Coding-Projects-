@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gradient Background UI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+
+  body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* 🌈 UNIQUE MULTI-COLOR GRADIENT */
+    background: linear-gradient(135deg, #ff6a00, #ee0979, #7c3aed, #00c6ff);
+    background-size: 300% 300%;
+    animation: gradientMove 8s ease infinite;
+
+    color: white;
+  }
+
+  /* ANIMATION */
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* MAIN CARD */
+  .card {
+    width: 380px;
+    padding: 30px;
+    text-align: center;
+
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  }
+
+  h1 {
+    font-size: 28px;
+    text-shadow: 2px 2px 15px rgba(0,0,0,0.5);
+  }
+
+  p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #f1f5f9;
+    line-height: 1.6;
+  }
+
+  /* BUTTON */
+  .btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    background: linear-gradient(135deg, #ffffff, #e2e8f0);
+    color: #111827;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+
+    transition: 0.3s ease;
+  }
+
+  .btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+  }
+
+  /* BADGE */
+  .badge {
+    margin-top: 15px;
+    display: inline-block;
+
+    padding: 5px 12px;
+    font-size: 11px;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+  }
+
+</style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <h1>Gradient Background UI</h1>
+
+    <p>
+      A beautiful animated gradient background using multiple vibrant colors
+      with a modern glassmorphism card design.
+    </p>
+
+    <div class="badge">✨ Animated Gradient • Glass UI • Modern Design</div>
+
+    <br>
+
+    <button class="btn">Explore Design</button>
+
+  </div>
+
+</body>
+</html>

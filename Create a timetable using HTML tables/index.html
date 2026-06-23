@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Timetable</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e3a8a,#7c3aed);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:1100px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:25px;
+    font-size:2.5rem;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:15px;
+}
+
+th{
+    background:#f97316;
+    color:white;
+    padding:15px;
+    font-size:18px;
+}
+
+td{
+    background:rgba(255,255,255,0.9);
+    text-align:center;
+    padding:15px;
+    color:#333;
+    font-weight:500;
+}
+
+tr:nth-child(even) td{
+    background:#f8fafc;
+}
+
+td:hover{
+    background:#fde68a;
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.break{
+    background:#ec4899 !important;
+    color:white;
+    font-weight:bold;
+}
+
+@media(max-width:768px){
+    table{
+        font-size:12px;
+    }
+
+    th,td{
+        padding:10px;
+    }
+
+    h1{
+        font-size:2rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📚 Weekly Timetable</h1>
+
+<table border="1">
+    <tr>
+        <th>Day</th>
+        <th>9:00 - 10:00</th>
+        <th>10:00 - 11:00</th>
+        <th>11:00 - 12:00</th>
+        <th>12:00 - 1:00</th>
+        <th>2:00 - 3:00</th>
+        <th>3:00 - 4:00</th>
+    </tr>
+
+    <tr>
+        <td><b>Monday</b></td>
+        <td>HTML</td>
+        <td>CSS</td>
+        <td>JavaScript</td>
+        <td class="break">Lunch</td>
+        <td>Python</td>
+        <td>Java</td>
+    </tr>
+
+    <tr>
+        <td><b>Tuesday</b></td>
+        <td>Math</td>
+        <td>Science</td>
+        <td>English</td>
+        <td class="break">Lunch</td>
+        <td>Python</td>
+        <td>Project</td>
+    </tr>
+
+    <tr>
+        <td><b>Wednesday</b></td>
+        <td>HTML</td>
+        <td>CSS</td>
+        <td>Lab</td>
+        <td class="break">Lunch</td>
+        <td>JavaScript</td>
+        <td>Sports</td>
+    </tr>
+
+    <tr>
+        <td><b>Thursday</b></td>
+        <td>Java</td>
+        <td>Python</td>
+        <td>Database</td>
+        <td class="break">Lunch</td>
+        <td>Project</td>
+        <td>Lab</td>
+    </tr>
+
+    <tr>
+        <td><b>Friday</b></td>
+        <td>English</td>
+        <td>Math</td>
+        <td>Science</td>
+        <td class="break">Lunch</td>
+        <td>HTML</td>
+        <td>CSS</td>
+    </tr>
+
+</table>
+
+</div>
+
+</body>
+</html>
+

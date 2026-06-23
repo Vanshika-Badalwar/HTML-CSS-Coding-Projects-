@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback Form</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #2563eb,
+        #9333ea
+    );
+    padding:20px;
+}
+
+/* Form Container */
+
+.container{
+    width:100%;
+    max-width:700px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:35px;
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+    font-size:2.5rem;
+}
+
+/* Labels */
+
+label{
+    color:white;
+    font-weight:500;
+}
+
+.form-group{
+    margin-bottom:25px;
+}
+
+.input-box{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    margin-top:8px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+}
+
+.input-box::placeholder{
+    color:#d1d5db;
+}
+
+/* Radio & Checkbox */
+
+.options{
+    margin-top:12px;
+}
+
+.options label{
+    display:block;
+    margin:10px 0;
+    cursor:pointer;
+}
+
+/* Textarea */
+
+textarea{
+    width:100%;
+    min-height:120px;
+    resize:none;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    margin-top:10px;
+}
+
+/* Button */
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(
+        90deg,
+        #f97316,
+        #ec4899
+    );
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(236,72,153,0.4);
+}
+
+@media(max-width:768px){
+    h1{
+        font-size:2rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>💬 Feedback Form</h1>
+
+    <form>
+
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input
+                type="text"
+                id="name"
+                class="input-box"
+                placeholder="Enter your name">
+        </div>
+
+        <!-- Radio Buttons -->
+
+        <div class="form-group">
+            <label>How would you rate our service?</label>
+
+            <div class="options">
+                <label>
+                    <input type="radio" name="rating">
+                    Excellent ⭐⭐⭐⭐⭐
+                </label>
+
+                <label>
+                    <input type="radio" name="rating">
+                    Good ⭐⭐⭐⭐
+                </label>
+
+                <label>
+                    <input type="radio" name="rating">
+                    Average ⭐⭐⭐
+                </label>
+
+                <label>
+                    <input type="radio" name="rating">
+                    Poor ⭐⭐
+                </label>
+            </div>
+        </div>
+
+        <!-- Checkboxes -->
+
+        <div class="form-group">
+            <label>What did you like?</label>
+
+            <div class="options">
+                <label>
+                    <input type="checkbox">
+                    Website Design
+                </label>
+
+                <label>
+                    <input type="checkbox">
+                    User Experience
+                </label>
+
+                <label>
+                    <input type="checkbox">
+                    Content Quality
+                </label>
+
+                <label>
+                    <input type="checkbox">
+                    Customer Support
+                </label>
+            </div>
+        </div>
+
+        <!-- Textarea -->
+
+        <div class="form-group">
+            <label for="feedback">
+                Additional Feedback
+            </label>
+
+            <textarea
+                id="feedback"
+                placeholder="Write your feedback here..."></textarea>
+        </div>
+
+        <button type="submit">
+            Submit Feedback 🚀
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
+

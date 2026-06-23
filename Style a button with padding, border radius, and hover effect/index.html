@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Styled Button UI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+  }
+
+  body {
+    height: 100vh;
+    background: radial-gradient(circle at top, #1e293b, #0f172a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+  }
+
+  /* MAIN CARD */
+  .container {
+    text-align: center;
+    padding: 40px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    width: 380px;
+  }
+
+  h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 14px;
+    color: #cbd5e1;
+    margin-bottom: 25px;
+  }
+
+  /* 🔥 MAIN BUTTON */
+  .btn {
+    padding: 14px 28px;
+    border-radius: 50px; /* rounded pill shape */
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    color: black;
+
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(56,189,248,0.3);
+  }
+
+  /* HOVER EFFECT */
+  .btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(99,102,241,0.5);
+  }
+
+  /* SECONDARY BUTTON */
+  .btn-outline {
+    margin-top: 15px;
+    padding: 12px 26px;
+    border-radius: 50px;
+    border: 2px solid #38bdf8;
+    background: transparent;
+    color: #38bdf8;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .btn-outline:hover {
+    background: #38bdf8;
+    color: black;
+    transform: scale(1.05);
+  }
+
+  /* SMALL TEXT */
+  .note {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #94a3b8;
+  }
+
+</style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Styled Button UI</h1>
+    <p>Beautiful buttons with padding, border-radius, and hover effects</p>
+
+    <button class="btn">🚀 Primary Button</button>
+    <br>
+    <button class="btn-outline">✨ Secondary Button</button>
+
+    <div class="note">
+      Hover on buttons to see smooth animation effects
+    </div>
+
+  </div>
+
+</body>
+</html>

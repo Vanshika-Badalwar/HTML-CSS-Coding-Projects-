@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Link Page</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+
+    background:linear-gradient(
+        135deg,
+        #667eea 0%,
+        #764ba2 30%,
+        #ff6ec7 70%,
+        #ff9671 100%
+    );
+}
+
+.container{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+
+    padding:45px;
+    border-radius:30px;
+    text-align:center;
+    width:420px;
+
+    border:1px solid rgba(255,255,255,0.25);
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:white;
+    font-size:2.2rem;
+    margin-bottom:15px;
+}
+
+p{
+    color:#f8f8f8;
+    margin-bottom:30px;
+    line-height:1.6;
+}
+
+.google-link{
+    display:inline-block;
+    text-decoration:none;
+    background:white;
+    color:#764ba2;
+    padding:14px 32px;
+    border-radius:50px;
+    font-size:18px;
+    font-weight:700;
+    transition:0.3s ease;
+}
+
+.google-link:hover{
+    transform:translateY(-4px) scale(1.05);
+    box-shadow:0 10px 25px rgba(255,255,255,0.3);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🌐 Explore Google</h1>
+
+    <p>
+        Click the button below to open Google in a new tab
+        and start exploring the web.
+    </p>
+
+    <a href="https://www.google.com" target="_blank" class="google-link">
+        🚀 Open Google
+    </a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Player</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+}
+
+.player{
+    width:350px;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(15px);
+    padding:25px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.cover{
+    width:220px;
+    height:220px;
+    margin:auto;
+    border-radius:20px;
+    object-fit:cover;
+}
+
+h2{
+    margin-top:15px;
+    color:#333;
+}
+
+.controls{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+.controls button{
+    width:55px;
+    height:55px;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:20px;
+    background:white;
+    color:#ff4081;
+    transition:.3s;
+}
+
+.controls button:hover{
+    transform:scale(1.1);
+}
+
+input[type="file"]{
+    margin-top:20px;
+    width:100%;
+}
+
+.progress{
+    width:100%;
+    margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="player">
+
+    <img src="https://picsum.photos/300"
+         class="cover"
+         id="cover">
+
+    <h2 id="songName">No Song Selected</h2>
+
+    <audio id="audio"></audio>
+
+    <input type="range"
+           value="0"
+           id="progress"
+           class="progress">
+
+    <div class="controls">
+
+        <button id="prev">
+            <i class="fas fa-backward"></i>
+        </button>
+
+        <button id="play">
+            <i class="fas fa-play"></i>
+        </button>
+
+        <button id="next">
+            <i class="fas fa-forward"></i>
+        </button>
+
+    </div>
+
+    <input type="file"
+           id="fileInput"
+           accept="audio/*"
+           multiple>
+
+</div>
+
+<script>
+
+const audio = document.getElementById("audio");
+const fileInput = document.getElementById("fileInput");
+const playBtn = document.getElementById("play");
+const progress = document.getElementById("progress");
+const songName = document.getElementById("songName");
+
+let songs = [];
+let currentSong = 0;
+
+fileInput.addEventListener("change",(e)=>{
+
+    songs = Array.from(e.target.files);
+
+    if(songs.length>0){
+
+        currentSong = 0;
+
+        loadSong(currentSong);
+    }
+});
+
+function loadSong(index){
+
+    const file = songs[index];
+
+    audio.src = URL.createObjectURL(file);
+
+    songName.textContent = file.name;
+}
+
+playBtn.addEventListener("click",()=>{
+
+    if(audio.paused){
+
+        audio.play();
+
+        playBtn.innerHTML =
+        '<i class="fas fa-pause"></i>';
+
+    }else{
+
+        audio.pause();
+
+        playBtn.innerHTML =
+        '<i class="fas fa-play"></i>';
+    }
+});
+
+document.getElementById("next")
+.addEventListener("click",()=>{
+
+    if(songs.length===0) return;
+
+    currentSong++;
+
+    if(currentSong>=songs.length){
+        currentSong=0;
+    }
+
+    loadSong(currentSong);
+
+    audio.play();
+
+    playBtn.innerHTML =
+    '<i class="fas fa-pause"></i>';
+});
+
+document.getElementById("prev")
+.addEventListener("click",()=>{
+
+    if(songs.length===0) return;
+
+    currentSong--;
+
+    if(currentSong<0){
+        currentSong=songs.length-1;
+    }
+
+    loadSong(currentSong);
+
+    audio.play();
+
+    playBtn.innerHTML =
+    '<i class="fas fa-pause"></i>';
+});
+
+audio.addEventListener("timeupdate",()=>{
+
+    progress.value =
+    (audio.currentTime/audio.duration)*100 || 0;
+});
+
+progress.addEventListener("input",()=>{
+
+    audio.currentTime =
+    (progress.value/100)*audio.duration;
+});
+
+audio.addEventListener("ended",()=>{
+
+    if(songs.length>1){
+
+        currentSong++;
+
+        if(currentSong>=songs.length){
+            currentSong=0;
+        }
+
+        loadSong(currentSong);
+
+        audio.play();
+    }
+});
+
+</script>
+
+</body>
+</html>

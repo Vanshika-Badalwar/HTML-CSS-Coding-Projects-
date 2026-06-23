@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attractive Profile Card</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    overflow:hidden;
+}
+
+/* Profile Card */
+.profile-card{
+    position:relative;
+    width:350px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    padding:30px;
+    text-align:center;
+    color:white;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    transition:0.5s;
+    overflow:hidden;
+}
+
+/* Animated Glow */
+.profile-card::before{
+    content:"";
+    position:absolute;
+    width:250px;
+    height:250px;
+    background:rgba(255,255,255,0.15);
+    border-radius:50%;
+    top:-100px;
+    right:-100px;
+    transition:0.5s;
+}
+
+.profile-card:hover{
+    transform:translateY(-15px) scale(1.03);
+    box-shadow:0 25px 50px rgba(0,0,0,0.4);
+}
+
+.profile-card:hover::before{
+    transform:scale(1.3);
+}
+
+/* Profile Image */
+.profile-img{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    border:5px solid rgba(255,255,255,0.5);
+    object-fit:cover;
+    margin-bottom:20px;
+    transition:0.5s;
+}
+
+.profile-card:hover .profile-img{
+    transform:rotate(8deg) scale(1.08);
+}
+
+/* Content */
+.profile-card h2{
+    font-size:28px;
+    margin-bottom:8px;
+}
+
+.designation{
+    color:#ffd700;
+    font-size:18px;
+    margin-bottom:15px;
+}
+
+.bio{
+    line-height:1.7;
+    margin-bottom:25px;
+    font-size:15px;
+}
+
+/* Stats */
+.stats{
+    display:flex;
+    justify-content:space-around;
+    margin-bottom:25px;
+}
+
+.stat h3{
+    font-size:22px;
+}
+
+.stat p{
+    font-size:14px;
+}
+
+/* Social Icons */
+.social-icons{
+    margin-bottom:25px;
+}
+
+.social-icons a{
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    width:45px;
+    height:45px;
+    margin:0 6px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.2);
+    color:white;
+    text-decoration:none;
+    transition:0.4s;
+}
+
+.social-icons a:hover{
+    background:white;
+    color:#764ba2;
+    transform:translateY(-8px);
+}
+
+/* Button */
+.btn{
+    display:inline-block;
+    padding:12px 30px;
+    border-radius:30px;
+    text-decoration:none;
+    color:#764ba2;
+    background:white;
+    font-weight:bold;
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+}
+
+/* Mobile Responsive */
+@media(max-width:400px){
+    .profile-card{
+        width:90%;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="profile-card">
+
+    <img src="" alt="Profile" class="profile-img">
+
+    <h2>Vanshika Badalwar</h2>
+
+    <p class="designation">Web Developer</p>
+
+    <p class="bio">
+        Passionate about creating beautiful and responsive websites.
+        Love coding, UI design, and learning new technologies.
+    </p>
+
+    <div class="stats">
+        <div class="stat">
+            <h3>150+</h3>
+            <p>Projects</p>
+        </div>
+
+        <div class="stat">
+            <h3>5K</h3>
+            <p>Followers</p>
+        </div>
+
+        <div class="stat">
+            <h3>4.9★</h3>
+            <p>Rating</p>
+        </div>
+    </div>
+
+    <div class="social-icons">
+        <a href="#"><i class="fab fa-github"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-x-twitter"></i></a>
+    </div>
+
+    <a href="#" class="btn">Follow Me</a>
+
+</div>
+
+</body>
+</html>

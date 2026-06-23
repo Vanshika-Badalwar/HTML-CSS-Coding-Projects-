@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore India - Travel Website</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f8fbff;
+    color:#333;
+}
+
+/* Navbar */
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:rgba(0,0,0,0.25);
+    backdrop-filter:blur(10px);
+}
+
+.logo{
+    color:#fff;
+    font-size:32px;
+    font-weight:bold;
+}
+
+.logo span{
+    color:#ffb703;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#ffb703;
+}
+
+/* Hero Section */
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,.45),
+    rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=1600");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.hero-content{
+    max-width:800px;
+}
+
+.hero-content h1{
+    font-size:75px;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:22px;
+    margin-bottom:30px;
+    line-height:1.6;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 35px;
+    background:#ffb703;
+    color:#000;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+
+/* Section */
+.section{
+    padding:90px 8%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.title h2{
+    font-size:45px;
+    color:#023047;
+}
+
+.title p{
+    color:#666;
+    margin-top:10px;
+}
+
+/* Destination Cards */
+.destinations{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-12px);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.location{
+    color:#ff6b35;
+    font-size:14px;
+    margin-bottom:10px;
+}
+
+.card-content h3{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.card-content p{
+    color:#666;
+    line-height:1.6;
+    margin-bottom:15px;
+}
+
+.price{
+    color:#008000;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* Why Choose Us */
+.features{
+    background:#edf7ff;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.feature{
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.feature i{
+    font-size:45px;
+    color:#219ebc;
+    margin-bottom:15px;
+}
+
+/* Banner */
+.banner{
+    background:
+    linear-gradient(135deg,#219ebc,#023047);
+    color:white;
+    text-align:center;
+    padding:100px 20px;
+}
+
+.banner h2{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+.banner p{
+    font-size:20px;
+    margin-bottom:25px;
+}
+
+/* Footer */
+footer{
+    background:#111;
+    color:white;
+    padding:60px 8%;
+}
+
+.footer-content{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.social a{
+    color:white;
+    margin-right:15px;
+    font-size:22px;
+    transition:.3s;
+}
+
+.social a:hover{
+    color:#ffb703;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:30px;
+    padding-top:20px;
+    border-top:1px solid #333;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero-content h1{
+        font-size:42px;
+    }
+
+    .hero-content p{
+        font-size:18px;
+    }
+
+    .banner h2{
+        font-size:35px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">Explore<span>India</span></div>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#">Packages</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Discover Incredible India 🇮🇳</h1>
+
+        <p>
+            From the snowy mountains of Kashmir to the beaches of Goa,
+            explore India's most beautiful destinations with unforgettable experiences.
+        </p>
+
+        <a href="#destinations" class="btn">
+            Explore Destinations
+        </a>
+
+    </div>
+
+</section>
+
+<!-- Destinations -->
+<section class="section" id="destinations">
+
+    <div class="title">
+        <h2>Popular Destinations</h2>
+        <p>Handpicked locations loved by travelers</p>
+    </div>
+
+    <div class="destinations">
+
+        <!-- Kashmir -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=800" alt="Kashmir">
+
+            <div class="card-content">
+                <div class="location">📍 Jammu & Kashmir</div>
+                <h3>Kashmir</h3>
+
+                <p>
+                    Experience snow-capped mountains, Dal Lake,
+                    shikara rides, and breathtaking valleys.
+                </p>
+
+                <div class="price">Starting ₹18,999</div>
+            </div>
+        </div>
+
+        <!-- Munnar -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800" alt="Munnar">
+
+            <div class="card-content">
+                <div class="location">📍 Kerala</div>
+                <h3>Munnar</h3>
+
+                <p>
+                    Explore lush tea gardens, waterfalls,
+                    misty hills, and peaceful nature views.
+                </p>
+
+                <div class="price">Starting ₹12,999</div>
+            </div>
+        </div>
+
+        <!-- Ladakh -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?w=800" alt="Ladakh">
+
+            <div class="card-content">
+                <div class="location">📍 Ladakh</div>
+                <h3>Ladakh</h3>
+
+                <p>
+                    Ride through mountain passes,
+                    visit Pangong Lake and experience adventure.
+                </p>
+
+                <div class="price">Starting ₹24,999</div>
+            </div>
+        </div>
+
+        <!-- Goa -->
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?w=800" alt="Goa">
+
+            <div class="card-content">
+                <div class="location">📍 Goa</div>
+                <h3>Goa</h3>
+
+                <p>
+                    Enjoy golden beaches, water sports,
+                    nightlife and beautiful sunsets.
+                </p>
+
+                <div class="price">Starting ₹10,999</div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Features -->
+<section class="section features">
+
+    <div class="title">
+        <h2>Why Travel With Us?</h2>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature">
+            <i class="fas fa-plane"></i>
+            <h3>Best Packages</h3>
+            <p>Affordable travel plans for every budget.</p>
+        </div>
+
+        <div class="feature">
+            <i class="fas fa-hotel"></i>
+            <h3>Luxury Stays</h3>
+            <p>Comfortable hotels and premium resorts.</p>
+        </div>
+
+        <div class="feature">
+            <i class="fas fa-headset"></i>
+            <h3>24/7 Support</h3>
+            <p>Dedicated assistance throughout your trip.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Banner -->
+<section class="banner">
+
+    <h2>Special Summer Offer ☀️</h2>
+
+    <p>
+        Get up to 40% OFF on Kashmir, Goa and Ladakh packages.
+    </p>
+
+    <a href="#" class="btn">Book Now</a>
+
+</section>
+
+<!-- Footer -->
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+            <h3>Explore India</h3>
+            <p>
+                Creating unforgettable travel experiences
+                across India's most beautiful destinations.
+            </p>
+        </div>
+
+        <div>
+            <h3>Popular Tours</h3>
+            <p>Kashmir Tour</p>
+            <p>Munnar Escape</p>
+            <p>Ladakh Adventure</p>
+            <p>Goa Beach Holiday</p>
+        </div>
+
+        <div>
+            <h3>Follow Us</h3>
+
+            <div class="social">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Explore India | All Rights Reserved
+    </div>
+
+</footer>
+
+</body>
+</html>

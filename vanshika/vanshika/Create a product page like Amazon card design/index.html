@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beauty Store</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#fff5f8;
+    padding:40px 20px;
+}
+
+h1{
+    text-align:center;
+    color:#d63384;
+    margin-bottom:10px;
+    font-size:42px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#666;
+    margin-bottom:40px;
+}
+
+.product-container{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.product-card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-8px);
+}
+
+.product-card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.product-info{
+    padding:20px;
+}
+
+.product-title{
+    font-size:18px;
+    font-weight:600;
+    color:#333;
+    margin-bottom:10px;
+}
+
+.rating{
+    color:#ffb400;
+    margin-bottom:10px;
+}
+
+.price{
+    font-size:28px;
+    font-weight:bold;
+    color:#222;
+}
+
+.old-price{
+    text-decoration:line-through;
+    color:gray;
+    font-size:16px;
+    margin-left:8px;
+}
+
+.discount{
+    color:#e6005c;
+    font-weight:bold;
+    margin:8px 0;
+}
+
+.delivery{
+    color:#666;
+    margin-bottom:15px;
+}
+
+.btn-group{
+    display:flex;
+    gap:10px;
+}
+
+.cart-btn,
+.buy-btn{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.cart-btn{
+    background:#ffd814;
+}
+
+.cart-btn:hover{
+    background:#f7ca00;
+}
+
+.buy-btn{
+    background:#ff4d94;
+    color:white;
+}
+
+.buy-btn:hover{
+    background:#e60073;
+}
+
+@media(max-width:768px){
+    h1{
+        font-size:32px;
+    }
+}
+</style>
+</head>
+<body>
+
+<h1>💄 Beauty Store</h1>
+<p class="subtitle">Premium Lipsticks & Eyeliners Collection</p>
+
+<div class="product-container">
+
+    <!-- Lipstick 1
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1631730486572-5a7cb3d6d3f2?w=600" alt="Lipstick">
+
+        <div class="product-info">
+            <div class="product-title">
+                Matte Velvet Lipstick - Ruby Red
+            </div>
+
+            <div class="rating">
+                ★★★★★ (4.8)
+            </div>
+
+            <div class="price">
+                ₹499
+                <span class="old-price">₹799</span>
+            </div>
+
+            <div class="discount">
+                38% OFF
+            </div>
+
+            <div class="delivery">
+                FREE Delivery by Tomorrow
+            </div>
+
+            <div class="btn-group">
+                <button class="cart-btn">Add to Cart</button>
+                <button class="buy-btn">Buy Now</button>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Lipstick 2 -->
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600" alt="Lipstick">
+
+        <div class="product-info">
+            <div class="product-title">
+                Long Lasting Nude Lipstick
+            </div>
+
+            <div class="rating">
+                ★★★★☆ (4.5)
+            </div>
+
+            <div class="price">
+                ₹599
+                <span class="old-price">₹999</span>
+            </div>
+
+            <div class="discount">
+                40% OFF
+            </div>
+
+            <div class="delivery">
+                FREE Delivery by Tomorrow
+            </div>
+
+            <div class="btn-group">
+                <button class="cart-btn">Add to Cart</button>
+                <button class="buy-btn">Buy Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Eyeliner 1 -->
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600" alt="Eyeliner">
+
+        <div class="product-info">
+            <div class="product-title">
+                Waterproof Black Eyeliner
+            </div>
+
+            <div class="rating">
+                ★★★★★ (4.9)
+            </div>
+
+            <div class="price">
+                ₹349
+                <span class="old-price">₹599</span>
+            </div>
+
+            <div class="discount">
+                42% OFF
+            </div>
+
+            <div class="delivery">
+                FREE Delivery by Tomorrow
+            </div>
+
+            <div class="btn-group">
+                <button class="cart-btn">Add to Cart</button>
+                <button class="buy-btn">Buy Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Eyeliner 2 -->
+    <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600" alt="Eyeliner">
+
+        <div class="product-info">
+            <div class="product-title">
+                Precision Liquid Eyeliner
+            </div>
+
+            <div class="rating">
+                ★★★★☆ (4.6)
+            </div>
+
+            <div class="price">
+                ₹399
+                <span class="old-price">₹699</span>
+            </div>
+
+            <div class="discount">
+                43% OFF
+            </div>
+
+            <div class="delivery">
+                FREE Delivery by Tomorrow
+            </div>
+
+            <div class="btn-group">
+                <button class="cart-btn">Add to Cart</button>
+                <button class="buy-btn">Buy Now</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

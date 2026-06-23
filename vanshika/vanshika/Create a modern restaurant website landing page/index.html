@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Taste Restaurant</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#111;
+    color:white;
+}
+
+/* Navbar */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 8%;
+
+    background:rgba(0,0,0,.6);
+    backdrop-filter:blur(10px);
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#f4c430;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#f4c430;
+}
+
+/* Hero */
+
+.hero{
+    height:100vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,.55),
+    rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-content{
+    max-width:800px;
+}
+
+.hero-content h1{
+    font-size:75px;
+    margin-bottom:20px;
+}
+
+.hero-content span{
+    color:#f4c430;
+}
+
+.hero-content p{
+    font-size:20px;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 35px;
+    background:#f4c430;
+    color:#111;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+
+/* Sections */
+
+.section{
+    padding:90px 8%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.title h2{
+    font-size:45px;
+    color:#f4c430;
+}
+
+/* Dishes */
+
+.dishes{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:#1b1b1b;
+    border-radius:20px;
+    overflow:hidden;
+    transition:.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.price{
+    color:#f4c430;
+    font-size:22px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+/* About */
+
+.about{
+    background:#181818;
+    text-align:center;
+}
+
+.about p{
+    max-width:900px;
+    margin:auto;
+    line-height:1.8;
+    color:#ccc;
+}
+
+/* Reviews */
+
+.reviews{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.review{
+    background:#1b1b1b;
+    padding:25px;
+    border-radius:20px;
+}
+
+.review h3{
+    color:#f4c430;
+    margin-bottom:10px;
+}
+
+/* CTA */
+
+.cta{
+    background:
+    linear-gradient(135deg,#f4c430,#ffb300);
+
+    text-align:center;
+    color:#111;
+    padding:100px 20px;
+}
+
+.cta h2{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+.cta p{
+    margin-bottom:25px;
+    font-size:18px;
+}
+
+/* Footer */
+
+footer{
+    background:#000;
+    padding:60px 8%;
+}
+
+.footer-content{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.footer-content h3{
+    color:#f4c430;
+    margin-bottom:15px;
+}
+
+.social a{
+    color:white;
+    font-size:22px;
+    margin-right:15px;
+    transition:.3s;
+}
+
+.social a:hover{
+    color:#f4c430;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:30px;
+    border-top:1px solid #333;
+    padding-top:20px;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero-content h1{
+        font-size:42px;
+    }
+
+    .hero-content p{
+        font-size:16px;
+    }
+
+    .cta h2{
+        font-size:35px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+
+<nav>
+
+<div class="logo">
+Royal Taste
+</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#reviews">Reviews</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+</nav>
+
+<!-- Hero -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+Experience <span>Fine Dining</span>
+</h1>
+
+<p>
+Discover delicious flavors, premium ingredients,
+and unforgettable dining experiences crafted by
+our expert chefs.
+</p>
+
+<a href="#menu" class="btn">
+Explore Menu
+</a>
+
+</div>
+
+</section>
+
+<!-- Menu -->
+
+<section class="section" id="menu">
+
+<div class="title">
+<h2>Featured Dishes</h2>
+</div>
+
+<div class="dishes">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800">
+
+<div class="card-content">
+
+<h3>Italian Pizza</h3>
+
+<p>
+Fresh mozzarella, basil and premium toppings.
+</p>
+
+<div class="price">
+₹499
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800">
+
+<div class="card-content">
+
+<h3>Healthy Salad</h3>
+
+<p>
+Fresh vegetables and signature dressing.
+</p>
+
+<div class="price">
+₹299
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1559847844-5315695dadae?w=800">
+
+<div class="card-content">
+
+<h3>Premium Burger</h3>
+
+<p>
+Juicy grilled patty with fresh ingredients.
+</p>
+
+<div class="price">
+₹399
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- About -->
+
+<section class="section about" id="about">
+
+<div class="title">
+<h2>About Us</h2>
+</div>
+
+<p>
+Royal Taste Restaurant brings together authentic flavors,
+modern presentation, and exceptional hospitality. Our chefs
+carefully prepare every dish to provide a memorable culinary
+journey for every guest.
+</p>
+
+</section>
+
+<!-- Reviews -->
+
+<section class="section" id="reviews">
+
+<div class="title">
+<h2>Customer Reviews</h2>
+</div>
+
+<div class="reviews">
+
+<div class="review">
+<h3>⭐⭐⭐⭐⭐ Priya Sharma</h3>
+<p>
+Amazing food quality and excellent service.
+</p>
+</div>
+
+<div class="review">
+<h3>⭐⭐⭐⭐⭐ Rahul Verma</h3>
+<p>
+One of the best dining experiences I've had.
+</p>
+</div>
+
+<div class="review">
+<h3>⭐⭐⭐⭐⭐ Sneha Patel</h3>
+<p>
+Beautiful ambience and delicious dishes.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+
+<h2>Reserve Your Table Today</h2>
+
+<p>
+Book now and enjoy a luxurious dining experience.
+</p>
+
+<a href="#" class="btn">
+Book Now
+</a>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+
+<div class="footer-content">
+
+<div>
+<h3>Royal Taste</h3>
+<p>
+Luxury dining experience with world-class cuisine.
+</p>
+</div>
+
+<div>
+<h3>Opening Hours</h3>
+<p>Mon - Sun</p>
+<p>10:00 AM - 11:00 PM</p>
+</div>
+
+<div>
+<h3>Follow Us</h3>
+
+<div class="social">
+<a href="#"><i class="fab fa-facebook"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+</div>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 Royal Taste Restaurant | All Rights Reserved
+</div>
+
+</footer>
+
+</body>
+</html>

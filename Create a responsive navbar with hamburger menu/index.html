@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultra UI - Modern Web Design</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+
+  body {
+    background: linear-gradient(135deg, #0b1020, #120a2a, #0b1b1f);
+    color: white;
+    overflow-x: hidden;
+  }
+
+  /* GLOW BACKGROUND */
+  body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0,212,255,0.3), transparent 70%);
+    top: -100px;
+    left: -100px;
+    filter: blur(80px);
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255,122,89,0.3), transparent 70%);
+    bottom: -100px;
+    right: -100px;
+    filter: blur(80px);
+  }
+
+  /* NAVBAR */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 50px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  /* UPDATED NAME */
+  .logo {
+    font-size: 22px;
+    font-weight: bold;
+
+    background: linear-gradient(135deg, #00d4ff, #ff7a59);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 25px;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #cbd5e1;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+
+  .nav-links a:hover {
+    color: #00d4ff;
+  }
+
+  /* HERO */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 80px 50px;
+    flex-wrap: wrap;
+  }
+
+  .hero-text {
+    flex: 1;
+    min-width: 300px;
+  }
+
+  .hero-text h1 {
+    font-size: 50px;
+  }
+
+  .hero-text span {
+    background: linear-gradient(135deg, #00d4ff, #ff7a59);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-text p {
+    margin-top: 15px;
+    color: #a7b0c0;
+  }
+
+  .btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, #00d4ff, #ff7a59);
+    color: black;
+
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+  }
+
+  .btn:hover {
+    transform: scale(1.07);
+  }
+
+  /* HERO IMAGE */
+  .hero-img {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+  }
+
+  .hero-img img {
+    width: 320px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    transition: 0.3s;
+  }
+
+  .hero-img img:hover {
+    transform: scale(1.05);
+  }
+
+  /* CARDS */
+  .cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding: 60px 20px;
+  }
+
+  .card {
+    width: 260px;
+    padding: 20px;
+
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+
+    text-align: center;
+    transition: 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-12px);
+    background: rgba(0,212,255,0.1);
+  }
+
+  .card h3 {
+    color: #00d4ff;
+  }
+
+  .card p {
+    margin-top: 10px;
+    color: #cbd5e1;
+    font-size: 14px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+
+</style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="logo">Ultra UI</div>
+
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Services</a>
+      <a href="#">Work</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="hero-text">
+      <h1>Build <span>Modern Websites</span> Easily</h1>
+      <p>Highly attractive responsive UI with animations, gradients, and glassmorphism design.</p>
+      <button class="btn">Get Started</button>
+    </div>
+
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80">
+    </div>
+
+  </section>
+
+  <!-- CARDS -->
+  <section class="cards">
+
+    <div class="card">
+      <h3>Fast UI</h3>
+      <p>Optimized structure for modern websites.</p>
+    </div>
+
+    <div class="card">
+      <h3>Responsive</h3>
+      <p>Works perfectly on all screen sizes.</p>
+    </div>
+
+    <div class="card">
+      <h3>Modern Design</h3>
+      <p>Glassmorphism + gradient + animations.</p>
+    </div>
+
+  </section>
+
+</body>
+</html>

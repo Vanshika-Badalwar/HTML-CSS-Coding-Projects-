@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pink Glassmorphism Login</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+
+    background:linear-gradient(
+    135deg,
+    #ffe4ec,
+    #ffd6e7,
+    #fff0f5
+    );
+}
+
+/* Floating Circles */
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.35);
+    backdrop-filter:blur(5px);
+}
+
+.circle1{
+    width:220px;
+    height:220px;
+    top:8%;
+    left:10%;
+}
+
+.circle2{
+    width:180px;
+    height:180px;
+    bottom:10%;
+    right:10%;
+}
+
+.circle3{
+    width:120px;
+    height:120px;
+    top:70%;
+    left:20%;
+}
+
+/* Login Card */
+
+.login-card{
+
+    width:380px;
+
+    background:rgba(255,255,255,0.25);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.4);
+
+    border-radius:30px;
+
+    padding:40px;
+
+    text-align:center;
+
+    box-shadow:
+    0 15px 35px rgba(255,105,180,0.15);
+
+}
+
+/* Heading */
+
+.login-card h1{
+    color:#ff4f8b;
+    margin-bottom:10px;
+    font-size:38px;
+}
+
+.login-card p{
+    color:#666;
+    margin-bottom:30px;
+}
+
+/* Inputs */
+
+.input-box{
+    position:relative;
+    margin-bottom:20px;
+}
+
+.input-box input{
+    width:100%;
+    padding:15px 50px;
+    border:none;
+    outline:none;
+    border-radius:50px;
+
+    background:rgba(255,255,255,0.5);
+
+    color:#444;
+    font-size:15px;
+}
+
+.input-box i{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#ff4f8b;
+}
+
+/* Options */
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    margin-bottom:25px;
+}
+
+.options a{
+    text-decoration:none;
+    color:#ff4f8b;
+}
+
+.options label{
+    color:#666;
+}
+
+/* Button */
+
+.login-btn{
+    width:100%;
+    border:none;
+    padding:15px;
+
+    border-radius:50px;
+
+    background:linear-gradient(
+    135deg,
+    #ff4f8b,
+    #ff8eb5
+    );
+
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.login-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(255,79,139,0.3);
+}
+
+/* Divider */
+
+.divider{
+    margin:25px 0;
+    color:#888;
+    position:relative;
+}
+
+.divider::before,
+.divider::after{
+    content:'';
+    position:absolute;
+    width:40%;
+    height:1px;
+    background:#ddd;
+    top:50%;
+}
+
+.divider::before{
+    left:0;
+}
+
+.divider::after{
+    right:0;
+}
+
+/* Social */
+
+.social{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+.social a{
+    width:45px;
+    height:45px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(255,255,255,0.5);
+
+    color:#ff4f8b;
+    text-decoration:none;
+
+    transition:.3s;
+}
+
+.social a:hover{
+    background:#ff4f8b;
+    color:white;
+    transform:translateY(-5px);
+}
+
+/* Signup */
+
+.signup{
+    margin-top:25px;
+    color:#666;
+}
+
+.signup a{
+    text-decoration:none;
+    color:#ff4f8b;
+    font-weight:600;
+}
+
+/* Mobile */
+
+@media(max-width:450px){
+
+    .login-card{
+        width:90%;
+        padding:30px;
+    }
+
+    .login-card h1{
+        font-size:30px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+
+<div class="login-card">
+
+    <h1>Glow Beauty</h1>
+
+    <p>Welcome Back Beautiful ✨</p>
+
+    <form>
+
+        <div class="input-box">
+            <i class="fas fa-envelope"></i>
+            <input type="email" placeholder="Email Address">
+        </div>
+
+        <div class="input-box">
+            <i class="fas fa-lock"></i>
+            <input type="password" placeholder="Password">
+        </div>
+
+        <div class="options">
+            <label>
+                <input type="checkbox">
+                Remember Me
+            </label>
+
+            <a href="#">Forgot Password?</a>
+        </div>
+
+        <button class="login-btn">
+            Sign In
+        </button>
+
+    </form>
+
+    <div class="divider">
+        OR
+    </div>
+
+    <div class="social">
+        <a href="#"><i class="fab fa-google"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+
+    <div class="signup">
+        Don't have an account?
+        <a href="#">Sign Up</a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Responsive Landing Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+
+  body {
+    background: linear-gradient(135deg, #0b1020, #1a0b2e, #0f172a);
+    color: white;
+    overflow-x: hidden;
+  }
+
+  /* NAVBAR */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 50px;
+
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+
+    position: sticky;
+    top: 0;
+  }
+
+  .logo {
+    font-size: 22px;
+    font-weight: bold;
+
+    background: linear-gradient(135deg, #00f5ff, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 25px;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: #cbd5e1;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+
+  .nav-links a:hover {
+    color: #00f5ff;
+  }
+
+  /* HERO SECTION */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 80px 50px;
+    flex-wrap: wrap;
+  }
+
+  .hero-text {
+    flex: 1;
+    min-width: 300px;
+  }
+
+  .hero-text h1 {
+    font-size: 48px;
+    line-height: 1.2;
+  }
+
+  .hero-text span {
+    background: linear-gradient(135deg, #00f5ff, #a78bfa, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-text p {
+    margin-top: 15px;
+    color: #94a3b8;
+    font-size: 16px;
+  }
+
+  /* BUTTON */
+  .btn {
+    margin-top: 20px;
+    padding: 12px 25px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, #00f5ff, #a78bfa);
+    color: black;
+
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+  }
+
+  .btn:hover {
+    transform: scale(1.05);
+  }
+
+  /* HERO IMAGE CARD */
+  .hero-img {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+  }
+
+  .hero-img img {
+    width: 320px;
+    border-radius: 20px;
+
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    transition: 0.3s;
+  }
+
+  .hero-img img:hover {
+    transform: scale(1.05);
+  }
+
+  /* FEATURES */
+  .features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding: 60px 20px;
+  }
+
+  .card {
+    width: 260px;
+    padding: 20px;
+
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+
+    text-align: center;
+    transition: 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-10px);
+    background: rgba(0,245,255,0.1);
+  }
+
+  .card h3 {
+    color: #00f5ff;
+  }
+
+  .card p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #cbd5e1;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .nav-links {
+      display: none;
+    }
+  }
+
+</style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="logo">NeoLanding</div>
+
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Services</a>
+      <a href="#">Features</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="hero-text">
+      <h1>Build Modern <span>Responsive Websites</span></h1>
+      <p>Create stunning landing pages using HTML & CSS with modern UI design principles.</p>
+      <button class="btn">Get Started</button>
+    </div>
+
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80">
+    </div>
+
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+
+    <div class="card">
+      <h3>Fast</h3>
+      <p>Optimized layouts for fast loading websites.</p>
+    </div>
+
+    <div class="card">
+      <h3>Responsive</h3>
+      <p>Works on mobile, tablet, and desktop screens.</p>
+    </div>
+
+    <div class="card">
+      <h3>Modern UI</h3>
+      <p>Beautiful gradients and glassmorphism design.</p>
+    </div>
+
+  </section>
+
+</body>
+</html>

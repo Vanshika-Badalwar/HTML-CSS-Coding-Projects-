@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glow Queen - Women's Fashion & Beauty</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#fff;
+    color:#333;
+}
+
+/* Navbar */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:white;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 15px rgba(0,0,0,0.08);
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#ff4081;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+}
+
+.nav-links li{
+    margin-left:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:#ff4081;
+}
+
+.icons i{
+    margin-left:15px;
+    font-size:20px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.icons i:hover{
+    color:#ff4081;
+}
+
+/* Hero */
+.hero{
+    height:90vh;
+    background:
+    linear-gradient(rgba(0,0,0,.35),
+    rgba(0,0,0,.35)),
+    url("https://images.unsplash.com/photo-1496747611176-843222e1e57f?w=1600");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+    padding:0 8%;
+}
+
+.hero-content{
+    max-width:650px;
+    color:white;
+}
+
+.hero-content span{
+    letter-spacing:3px;
+    color:#ffd1dc;
+}
+
+.hero-content h1{
+    font-size:70px;
+    margin:20px 0;
+}
+
+.hero-content p{
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 35px;
+    background:#ff4081;
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:#e91e63;
+}
+
+/* Section */
+.section{
+    padding:80px 8%;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.title h2{
+    font-size:42px;
+    color:#222;
+}
+
+/* Categories */
+.categories{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.category{
+    background:white;
+    padding:40px 20px;
+    text-align:center;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    transition:.4s;
+}
+
+.category:hover{
+    transform:translateY(-10px);
+}
+
+.category i{
+    font-size:50px;
+    color:#ff4081;
+    margin-bottom:15px;
+}
+
+/* Products */
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.product-card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,.1);
+    transition:.4s;
+    position:relative;
+}
+
+.product-card:hover{
+    transform:translateY(-10px);
+}
+
+.badge{
+    position:absolute;
+    top:15px;
+    left:15px;
+    background:#ff4081;
+    color:white;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+}
+
+.product-card img{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+}
+
+.product-info{
+    padding:20px;
+    text-align:center;
+}
+
+.price{
+    font-size:24px;
+    color:#ff4081;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.price del{
+    color:gray;
+    font-size:16px;
+    margin-left:8px;
+}
+
+/* Offer Banner */
+.offer{
+    background:linear-gradient(135deg,#ff4081,#ff80ab);
+    text-align:center;
+    color:white;
+    padding:100px 20px;
+}
+
+.offer h1{
+    font-size:60px;
+}
+
+.offer p{
+    margin:15px 0;
+    font-size:20px;
+}
+
+/* Testimonials */
+.testimonials{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.testimonial{
+    background:#fff5f8;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.testimonial h3{
+    color:#ff4081;
+    margin-bottom:10px;
+}
+
+/* Newsletter */
+.newsletter{
+    text-align:center;
+    background:#fafafa;
+    padding:80px 20px;
+}
+
+.newsletter h2{
+    margin-bottom:20px;
+}
+
+.newsletter input{
+    width:400px;
+    max-width:90%;
+    padding:15px;
+    border:1px solid #ddd;
+    border-radius:50px;
+}
+
+.newsletter button{
+    padding:15px 30px;
+    border:none;
+    background:#ff4081;
+    color:white;
+    border-radius:50px;
+    margin-top:15px;
+    cursor:pointer;
+}
+
+/* Footer */
+footer{
+    background:#111;
+    color:white;
+    padding:60px 8%;
+}
+
+.footer-content{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.footer-content h3{
+    margin-bottom:15px;
+}
+
+.social-icons a{
+    color:white;
+    margin-right:15px;
+    font-size:22px;
+    transition:.3s;
+}
+
+.social-icons a:hover{
+    color:#ff4081;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:30px;
+    padding-top:20px;
+    border-top:1px solid #333;
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero-content h1{
+        font-size:42px;
+    }
+
+    .hero-content p{
+        font-size:16px;
+    }
+
+    .offer h1{
+        font-size:35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+    <div class="logo">Glow Queen</div>
+
+    <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Beauty</a></li>
+        <li><a href="#">Fashion</a></li>
+        <li><a href="#">Heels</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+
+    <div class="icons">
+        <i class="fas fa-search"></i>
+        <i class="fas fa-heart"></i>
+        <i class="fas fa-shopping-cart"></i>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-content">
+        <span>NEW ARRIVALS 2026</span>
+        <h1>Beauty Meets Fashion</h1>
+        <p>Discover premium beauty products, stylish tops, luxury heels and accessories.</p>
+        <a href="#" class="btn">Shop Now</a>
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="section">
+    <div class="title">
+        <h2>Shop By Category</h2>
+    </div>
+
+    <div class="categories">
+        <div class="category">
+            <i class="fas fa-spa"></i>
+            <h3>Beauty Products</h3>
+        </div>
+
+        <div class="category">
+            <i class="fas fa-shoe-prints"></i>
+            <h3>High Heels</h3>
+        </div>
+
+        <div class="category">
+            <i class="fas fa-tshirt"></i>
+            <h3>Fashion Tops</h3>
+        </div>
+
+        <div class="category">
+            <i class="fas fa-gem"></i>
+            <h3>Accessories</h3>
+        </div>
+    </div>
+</section>
+
+<!-- Products -->
+<section class="section">
+    <div class="title">
+        <h2>Trending Products</h2>
+    </div>
+
+    <div class="products">
+
+        <div class="product-card">
+            <span class="badge">HOT</span>
+            <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=600">
+            <div class="product-info">
+                <h3>Luxury Lipstick</h3>
+                <div class="price">₹499 <del>₹799</del></div>
+                <a href="#" class="btn">Add To Cart</a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="badge">NEW</span>
+            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600">
+            <div class="product-info">
+                <h3>Elegant Heels</h3>
+                <div class="price">₹1499 <del>₹2499</del></div>
+                <a href="#" class="btn">Add To Cart</a>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <span class="badge">SALE</span>
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600">
+            <div class="product-info">
+                <h3>Women's Fashion Top</h3>
+                <div class="price">₹899 <del>₹1499</del></div>
+                <a href="#" class="btn">Add To Cart</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Offer Banner -->
+<section class="offer">
+    <h1>UP TO 70% OFF</h1>
+    <p>Fashion • Beauty • Accessories</p>
+    <a href="#" class="btn">Explore Deals</a>
+</section>
+
+<!-- Testimonials -->
+<section class="section">
+    <div class="title">
+        <h2>What Women Love ❤️</h2>
+    </div>
+
+    <div class="testimonials">
+
+        <div class="testimonial">
+            <h3>Priya Sharma ⭐⭐⭐⭐⭐</h3>
+            <p>The quality is amazing and delivery was super fast.</p>
+        </div>
+
+        <div class="testimonial">
+            <h3>Sneha Patel ⭐⭐⭐⭐⭐</h3>
+            <p>Beautiful collection of heels and fashion tops.</p>
+        </div>
+
+        <div class="testimonial">
+            <h3>Anjali Verma ⭐⭐⭐⭐⭐</h3>
+            <p>My favorite online beauty and fashion store.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Newsletter -->
+<section class="newsletter">
+    <h2>Subscribe For Exclusive Offers</h2>
+
+    <input type="email" placeholder="Enter your email">
+
+    <br>
+
+    <button>Subscribe Now</button>
+</section>
+
+<!-- Footer -->
+<footer>
+
+<div class="footer-content">
+
+<div>
+<h3>Glow Queen</h3>
+<p>Your one-stop destination for beauty, fashion and luxury accessories.</p>
+</div>
+
+<div>
+<h3>Quick Links</h3>
+<p>Home</p>
+<p>Beauty</p>
+<p>Fashion</p>
+<p>Heels</p>
+</div>
+
+<div>
+<h3>Follow Us</h3>
+
+<div class="social-icons">
+<a href="#"><i class="fab fa-facebook"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-pinterest"></i></a>
+<a href="#"><i class="fab fa-youtube"></i></a>
+</div>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 Glow Queen | All Rights Reserved
+</div>
+
+</footer>
+
+</body>
+</html>
